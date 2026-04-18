@@ -11,6 +11,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Navigation\NavigationItem;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -58,6 +59,18 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+            ])
+            ->navigationItems([
+                NavigationItem::make('Horizon')
+                    ->url(fn (): string => url('horizon'), shouldOpenInNewTab: true)
+                    ->icon('heroicon-o-queue-list')
+                    ->group('System Monitoring')
+                    ->visible(fn (): bool => auth()->user()->can('view_horizon')),
+                NavigationItem::make('Telescope')
+                    ->url(fn (): string => url('telescope'), shouldOpenInNewTab: true)
+                    ->icon('heroicon-o-sparkles')
+                    ->group('System Monitoring')
+                    ->visible(fn (): bool => auth()->user()->can('view_telescope')),
             ]);
     }
 }
